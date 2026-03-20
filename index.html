@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gig Insurance</title>
+</head>
+<body>
+    <h1>AI Insurance for Delivery Workers</h1>
+
+    <h2>Check Premium</h2>
+    <input id="city" placeholder="City">
+    <input id="weather" placeholder="Weather">
+    <button onclick="getPremium()">Get Premium</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function getPremium() {
+            fetch("http://127.0.0.1:5000/premium", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    city: document.getElementById("city").value,
+                    weather: document.getElementById("weather").value
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("result").innerText =
+                    "Weekly Premium: ₹" + data.weekly_premium;
+            });
+        }
+    </script>
+</body>
+</html>
